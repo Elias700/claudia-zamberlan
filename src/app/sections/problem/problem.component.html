@@ -1,0 +1,31 @@
+<section id="o-problema" class="problem" appBgShift="light" aria-labelledby="problem-key">
+  <div class="problem__area" appPinSection [pinLength]="3.2">
+    <div class="pin-sticky problem__stage container">
+      <p class="eyebrow">O problema</p>
+
+      <p class="problem__belief" data-p="belief">{{ belief }}</p>
+
+      <ul class="problem__burdens" role="list">
+        @for (burden of p.burdens; track burden) {
+          <li class="problem__burden" data-p="burden">
+            <span class="problem__burden-text">{{ burden }}</span>
+            <span class="problem__strike" data-p="strike" aria-hidden="true"></span>
+          </li>
+        }
+      </ul>
+
+      <div class="problem__turn">
+        <p class="problem__lead" data-p="lead">{{ p.turnLead }}</p>
+        <h2 id="problem-key" class="problem__key" data-p="key">
+          @for (part of keyParts; track $index) {
+            @if (part.accent) {
+              <span class="problem__accent">{{ part.text }}<span class="problem__uline" data-p="uline" aria-hidden="true"></span></span>
+            } @else {
+              {{ part.text }}
+            }
+          }
+        </h2>
+      </div>
+    </div>
+  </div>
+</section>

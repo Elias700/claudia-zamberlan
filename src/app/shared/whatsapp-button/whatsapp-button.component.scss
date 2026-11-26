@@ -1,0 +1,104 @@
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: inline-flex;
+}
+
+.wa-btn {
+  --wa-bg: var(--color-terracotta);
+  --wa-fg: var(--color-white);
+  --wa-border: var(--color-terracotta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625em;
+  min-height: var(--tap-min);
+  padding: 0.75em 1.5em;
+  border: 1.5px solid var(--wa-border);
+  border-radius: var(--radius-pill);
+  background: var(--wa-bg);
+  color: var(--wa-fg);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  transition:
+    background-color var(--dur-s) var(--ease-out),
+    color var(--dur-s) var(--ease-out),
+    border-color var(--dur-s) var(--ease-out),
+    transform var(--dur-s) var(--ease-out);
+
+  @include hover {
+    --wa-bg: var(--color-terracotta-dark);
+    --wa-border: var(--color-terracotta-dark);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--fg));
+  }
+}
+
+.wa-btn__icon {
+  --icon-size: 1.25em;
+}
+
+// Variantes
+.wa-btn--outline {
+  --wa-bg: transparent;
+  --wa-fg: var(--fg);
+  --wa-border: currentColor;
+
+  @include hover {
+    --wa-bg: var(--fg);
+    --wa-fg: var(--bg);
+    --wa-border: var(--fg);
+  }
+}
+
+.wa-btn--light {
+  --wa-bg: var(--color-sand);
+  --wa-fg: var(--color-petrol);
+  --wa-border: var(--color-sand);
+
+  @include hover {
+    --wa-bg: var(--color-white);
+    --wa-border: var(--color-white);
+  }
+}
+
+.wa-btn--ghost {
+  --wa-bg: transparent;
+  --wa-fg: var(--fg);
+  --wa-border: transparent;
+  padding-inline: 0.75em;
+
+  .wa-btn__label {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+
+  @include hover {
+    --wa-bg: transparent;
+    --wa-border: transparent;
+    --wa-fg: var(--accent);
+  }
+}
+
+// Tamanhos (mínimo 44×44px em todos)
+.wa-btn--sm {
+  font-size: 0.875rem;
+  padding: 0.625em 1.125em;
+}
+
+.wa-btn--lg {
+  font-size: 1.0625rem;
+  padding: 1em 1.875em;
+}

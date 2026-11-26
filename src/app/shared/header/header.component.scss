@@ -1,0 +1,329 @@
+@use '../../../styles/mixins' as *;
+
+$bp-nav: 75em; // 1200px: nav completa + CTA cabem sem apertar
+
+:host {
+  --h-fg: var(--color-ink);
+  --h-bg: var(--color-sand);
+  --h-accent: var(--color-terracotta);
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-header);
+  color: var(--h-fg);
+  transition: color var(--dur-m) var(--ease-out);
+}
+
+// Seção escura atrás do header (appBgShift → data-header-theme).
+:host-context([data-header-theme='dark']) {
+  --h-fg: var(--color-sand);
+  --h-bg: var(--color-petrol);
+  --h-accent: var(--color-terracotta-light);
+}
+
+:host-context([data-header-theme='stone']) {
+  --h-bg: var(--color-stone);
+}
+
+:host(.is-menu-open) {
+  --h-fg: var(--color-sand);
+  --h-accent: var(--color-terracotta-light);
+}
+
+.header__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  padding-top: env(safe-area-inset-top);
+  z-index: 2;
+
+  // Fundo que aparece ao rolar (opacity — sem animar cor de fundo).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--h-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--h-fg) 10%, transparent);
+    opacity: 0;
+    transition: opacity var(--dur-m) var(--ease-out);
+  }
+}
+
+:host(.is-scrolled) .header__bar::before {
+  opacity: 1;
+}
+
+:host(.is-menu-open) .header__bar::before {
+  opacity: 0;
+}
+
+// ── Marca ─────────────────────────────────────────────────
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--tap-min);
+  color: inherit;
+  text-decoration: none;
+}
+
+.header__mark {
+  width: 2.25rem;
+  flex: none;
+
+  svg {
+    width: 100%;
+    overflow: visible;
+  }
+
+  circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    transition: transform var(--dur-m) var(--ease-in-out);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  circle:last-child {
+    stroke: var(--h-accent);
+  }
+}
+
+// Os elos do símbolo se aproximam no hover.
+.header__brand {
+  @include hover {
+    .header__mark circle:first-child {
+      transform: translateX(2px);
+    }
+    .header__mark circle:last-child {
+      transform: translateX(-2px);
+    }
+  }
+}
+
+.header__name {
+  display: grid;
+  line-height: 1.1;
+}
+
+.header__person {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.header__company {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  @include caps;
+  opacity: 0.75;
+}
+
+// ── Nav desktop ───────────────────────────────────────────
+.header__nav {
+  display: none;
+
+  @include from($bp-nav) {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(0.75rem, 1.4vw, 1.75rem);
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.header__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.7rem;
+    height: 1px;
+    background: var(--h-accent);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+
+  @include hover {
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+}
+
+// ── Ações ─────────────────────────────────────────────────
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.header__cta {
+  display: none;
+
+  @include from($bp-md) {
+    display: inline-flex;
+  }
+}
+
+:host(.is-menu-open) .header__cta {
+  visibility: hidden;
+}
+
+.header__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 0.25rem 0 0.75rem;
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  @include caps;
+
+  @include from($bp-nav) {
+    display: none;
+  }
+}
+
+.header__menu-icon {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+
+  span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform var(--dur-m) var(--ease-in-out);
+
+    &:first-child {
+      transform: translateY(-4px);
+    }
+    &:last-child {
+      transform: translateY(4px);
+    }
+  }
+}
+
+// Barras giram e formam o "×" (clone A33).
+:host(.is-menu-open) .header__menu-icon span {
+  &:first-child {
+    transform: rotate(45deg);
+  }
+  &:last-child {
+    transform: rotate(-45deg);
+  }
+}
+
+// ── Menu mobile ───────────────────────────────────────────
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + var(--space-l)) var(--gutter) calc(var(--space-l) + env(safe-area-inset-bottom));
+  background: var(--color-petrol);
+  color: var(--color-sand);
+  overflow-y: auto;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path var(--dur-m) var(--ease-in-out),
+    visibility 0s linear var(--dur-m);
+
+  &.is-open {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition:
+      clip-path var(--dur-m) var(--ease-in-out),
+      visibility 0s;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  li,
+  .menu__footer {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity var(--dur-s) var(--ease-out),
+      transform var(--dur-s) var(--ease-out);
+  }
+
+  &.is-open li,
+  &.is-open .menu__footer {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-l) var(--ease-out) calc(0.25s + var(--i, 0) * 0.06s),
+      transform var(--dur-l) var(--ease-out) calc(0.25s + var(--i, 0) * 0.06s);
+  }
+}
+
+.menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: var(--tap-min);
+  padding-block: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  line-height: 1.1;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-terracotta-light);
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--color-sand));
+  }
+}
+
+.menu__num {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+.menu__footer {
+  margin-top: var(--space-l);
+}

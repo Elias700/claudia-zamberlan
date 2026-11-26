@@ -1,0 +1,66 @@
+<section id="palestras" class="section speaking" appBgShift="dark" aria-labelledby="speaking-title">
+  <div class="container speaking__grid">
+    <div class="speaking__text">
+      <p class="eyebrow">{{ s.eyebrow }}</p>
+      <h2 id="speaking-title" appSplitText="words">{{ s.title }}</h2>
+      <p class="t-lead speaking__lead" appSplitText="lines">{{ s.text }}</p>
+
+      @if (speaking.topics.length) {
+        <div class="speaking__block" appReveal>
+          <h3 class="speaking__label">Temas</h3>
+          <ul class="speaking__topics" role="list">
+            @for (topic of speaking.topics; track topic) {
+              <li>{{ topic }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="speaking__block" appReveal>
+        <h3 class="speaking__label">{{ s.audiencesTitle }}</h3>
+        <ul class="speaking__audiences" role="list">
+          @for (a of speaking.audiences; track a) {
+            <li>{{ a }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="cta-row" appReveal>
+        <app-whatsapp-button
+          location="palestras"
+          context="speaking"
+          label="Convidar para uma palestra"
+          variant="light"
+          size="lg"
+        />
+      </div>
+    </div>
+
+    <figure class="speaking__media" appVideoMask="scrub" videoMaskStart="top 95%" videoMaskEnd="top 25%">
+      <img [ngSrc]="img.src" [ngSrcset]="srcset" sizes="(min-width: 992px) 34vw, 90vw" fill [alt]="img.alt" />
+    </figure>
+  </div>
+
+  @if (speaking.eventLogos.length) {
+    <ul class="container speaking__logos" role="list" aria-label="Eventos">
+      @for (logo of speaking.eventLogos; track logo.name) {
+        <li><img [src]="logo.src" [alt]="logo.name" loading="lazy" /></li>
+      }
+    </ul>
+  }
+
+  <div class="speaking__marquee" [appMarquee]="45">
+    <div class="speaking__marquee-track" data-marquee-track>
+      @for (copy of marqueeCopies; track copy) {
+        <ul class="speaking__marquee-list" role="list" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+          @for (a of speaking.audiences; track a) {
+            <li>{{ a }}<span class="speaking__marquee-plus" aria-hidden="true">+</span></li>
+          }
+          @for (a of speaking.audiences; track a) {
+            <li aria-hidden="true">{{ a }}<span class="speaking__marquee-plus">+</span></li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

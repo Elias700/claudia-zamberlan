@@ -1,0 +1,96 @@
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.problem {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.problem__stage {
+  display: grid;
+  align-content: center;
+  gap: var(--space-l);
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + var(--space-l)) var(--space-xl);
+}
+
+.problem__belief {
+  max-width: 40rem;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+.problem__burdens {
+  display: grid;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+}
+
+.problem__burden {
+  position: relative;
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6vw + 0.75rem, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  will-change: transform;
+  // Sem JS / estado final: esmaecidas e riscadas (já reorganizadas).
+  opacity: 0.45;
+}
+
+.problem__strike {
+  position: absolute;
+  left: -0.1em;
+  right: -0.1em;
+  top: 55%;
+  height: max(2px, 0.06em);
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.problem__turn {
+  display: grid;
+  gap: var(--space-s);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--line);
+}
+
+.problem__lead {
+  max-width: 44rem;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+.problem__key {
+  max-width: 22ch;
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+}
+
+.problem__accent {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.problem__uline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: max(2px, 0.05em);
+  background: currentColor;
+  transform-origin: left center;
+}

@@ -1,0 +1,64 @@
+<footer class="footer theme-dark" data-hide-fab>
+  <div class="footer__marquee" [appMarquee]="50" [marqueeReverse]="true">
+    <div class="footer__marquee-track" data-marquee-track>
+      @for (copy of copies; track copy) {
+        <p class="footer__marquee-item" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+          @for (rep of copies; track rep) {
+            <span [attr.aria-hidden]="rep === 1 ? 'true' : null">
+              {{ signature.before }} <strong>{{ signature.key1 }}</strong>
+              <span class="footer__plus" aria-hidden="true">+</span>
+              {{ signature.middle }} <strong>{{ signature.key2 }}</strong>
+              <span class="footer__sep" aria-hidden="true">·</span>
+            </span>
+          }
+        </p>
+      }
+    </div>
+  </div>
+
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <p class="footer__name">{{ brand.personName }}</p>
+      <p class="footer__company">{{ brand.company }}</p>
+      <p class="footer__tagline">Mentoria e consultoria de gestão para médicos e clínicas. Palestras para a saúde.</p>
+      <app-whatsapp-button location="rodape" variant="light" />
+    </div>
+
+    <nav class="footer__nav" aria-label="Rodapé">
+      <p class="footer__label">Navegue</p>
+      <ul role="list">
+        @for (link of links; track link.id) {
+          <li><a [href]="'/#' + link.id" (click)="onNav($event, link.id)">{{ link.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div class="footer__contact">
+      <p class="footer__label">Contato</p>
+      <ul role="list">
+        @if (contact.email) {
+          <li><a [href]="'mailto:' + contact.email"><app-icon name="mail" />{{ contact.email }}</a></li>
+        }
+        @if (contact.instagram) {
+          <li>
+            <a [href]="contact.instagram" target="_blank" rel="noopener" aria-label="Instagram da Claudia, abre em nova aba"><app-icon name="instagram" />Instagram</a>
+          </li>
+        }
+        @if (contact.linkedin) {
+          <li>
+            <a [href]="contact.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn da Claudia, abre em nova aba"><app-icon name="linkedin" />LinkedIn</a>
+          </li>
+        }
+        @if (contact.city) {
+          <li>{{ contact.city }}</li>
+        }
+        <li><a href="/#contato" (click)="onNav($event, 'contato')">Formulário de contato</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {{ year }} {{ brand.personName }} · {{ brand.company }}</p>
+    <a [href]="privacyRoute">Política de privacidade</a>
+  </div>
+</footer>

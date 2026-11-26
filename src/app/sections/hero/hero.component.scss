@@ -1,0 +1,225 @@
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  background: var(--bg);
+  color: var(--fg);
+  overflow: clip;
+
+  // Mobile: foto em cima (elemento LCP, maior área), conteúdo abaixo.
+  grid-template-rows: auto 1fr;
+
+  @include from($bp-lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    align-items: end;
+  }
+}
+
+// ── Foto ─────────────────────────────────────────────────
+.hero__media {
+  position: relative;
+  margin: 0;
+
+  @include from($bp-lg) {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-l) var(--gutter) 0 0;
+  }
+}
+
+.hero__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 62svh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-stone);
+
+  @include from($bp-md) {
+    max-height: 70svh;
+  }
+
+  @include from($bp-lg) {
+    aspect-ratio: 3 / 4;
+    max-height: calc(100svh - var(--header-h) - var(--space-xl));
+    border-radius: 999px 999px 0 0; // arco (referência ao arco do loader do clone)
+  }
+
+  // Degradê para o texto respirar na transição para o conteúdo (mobile).
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 30%;
+    background: linear-gradient(to top, var(--bg), transparent);
+
+    @include from($bp-lg) {
+      display: none;
+    }
+  }
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+
+  img {
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+}
+
+.hero__caption {
+  display: none;
+
+  @include from($bp-lg) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    padding-block: var(--space-s);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--fg-muted);
+    @include caps;
+
+    span[aria-hidden] {
+      color: var(--accent);
+    }
+  }
+}
+
+// ── Conteúdo ─────────────────────────────────────────────
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+  margin-top: calc(var(--space-xl) * -1);
+  padding-bottom: var(--space-xl);
+
+  @include from($bp-lg) {
+    grid-column: 1 / 8;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    padding-block: var(--space-xl);
+    padding-right: 0;
+    max-width: none;
+  }
+}
+
+.hero__h1 {
+  // h1 semântico com os termos de busca, apresentado como eyebrow (o título visual vem abaixo).
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-caps);
+  text-wrap: balance;
+}
+
+.hero__title {
+  font-size: clamp(2.6rem, 6.2vw + 0.5rem, 7.25rem);
+  max-width: 13ch;
+  text-wrap: balance;
+}
+
+.hero__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  // espaço para descendentes (g, ç) dentro da máscara
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero__word-in {
+  display: inline-block;
+}
+
+.hero__phrases {
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  color: var(--fg-muted);
+  max-width: 36rem;
+
+  p:first-child {
+    color: var(--fg);
+    font-weight: 600;
+  }
+}
+
+.cta-row {
+  margin-top: var(--space-xs);
+}
+
+// ── Entrada (CSS, depois da cortina do intro) ────────────
+// --intro-d: tempo restante do intro. Sem intro (.no-intro), começa quase de imediato.
+.hero {
+  --intro-d: 0.8s;
+}
+
+:host-context(.no-intro) .hero {
+  --intro-d: 0.1s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-fade-up var(--dur-l) var(--ease-out) both;
+    animation-delay: calc(var(--intro-d) + var(--d, 0) * 0.07s);
+  }
+
+  .hero__word-in {
+    animation: hero-word-up var(--dur-l) var(--ease-out) both;
+    animation-delay: calc(var(--intro-d) + var(--d, 0) * 0.06s);
+  }
+
+  // A foto não some (é o LCP): só desacelera de um zoom leve.
+  .hero__img.hero-in {
+    animation: hero-img-in 1.6s var(--ease-out) both;
+    animation-delay: 0s;
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-word-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hero-img-in {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}

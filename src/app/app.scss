@@ -1,0 +1,29 @@
+@use '../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: var(--z-skip);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-petrol);
+  color: var(--color-sand);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-s) var(--ease-out);
+
+  &:focus-visible {
+    transform: none;
+    @include focus-ring(var(--color-terracotta));
+  }
+}
+
+main:focus {
+  outline: none;
+}

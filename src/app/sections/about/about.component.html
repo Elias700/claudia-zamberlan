@@ -1,0 +1,68 @@
+<section id="sobre" class="section about" appBgShift="light" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <figure class="about__portrait" appImageMask="diagonal">
+      <div class="about__img">
+        <img
+          [ngSrc]="img.src"
+          [ngSrcset]="srcset"
+          sizes="(min-width: 992px) 38vw, 92vw"
+          fill
+          [alt]="img.alt"
+          appParallax="img"
+          [parallaxAmount]="8"
+        />
+      </div>
+    </figure>
+
+    <div class="about__text">
+      <p class="eyebrow">{{ s.eyebrow }}</p>
+      <h2 id="about-title" class="about__title" appSplitText="words">{{ s.title }}</h2>
+      <p class="t-lead about__lead" appSplitText="lines">{{ about.vision }}</p>
+      <p class="about__body" appReveal="fade">{{ s.body }}</p>
+
+      <ul class="about__phrases" role="list" appReveal revealChildren="li">
+        @for (phrase of phrases; track phrase) {
+          <li><span class="about__plus" aria-hidden="true">+</span>{{ phrase }}</li>
+        }
+      </ul>
+
+      @if (about.career) {
+        <p class="about__body" appReveal="fade">{{ about.career }}</p>
+      }
+      @if (about.education) {
+        <p class="about__body" appReveal="fade">{{ about.education }}</p>
+      }
+
+      <p class="about__body about__speaker" appReveal="fade">{{ about.speakerNote }}</p>
+
+      <!-- Contadores: SOMENTE números reais confirmados (ABOUT.stats). -->
+      @if (about.stats.length) {
+        <dl class="about__stats" appReveal revealChildren=".about__stat">
+          @for (stat of about.stats; track stat.label) {
+            <div class="about__stat">
+              <dt>{{ stat.label }}</dt>
+              <dd [appCounter]="stat.value" [counterSuffix]="stat.suffix ?? ''">{{ stat.value }}{{ stat.suffix ?? '' }}</dd>
+            </div>
+          }
+        </dl>
+      }
+
+      <p class="about__roles" appReveal="fade">
+        @for (role of roles; track role; let last = $last) {
+          <span>{{ role }}</span>
+          @if (!last) {
+            <span class="about__plus" aria-hidden="true">+</span>
+          }
+        }
+      </p>
+    </div>
+
+    <div class="about__video" appReveal="scale">
+      <app-smart-video [video]="video" playLabel="Assistir à Claudia" />
+    </div>
+    <div class="about__video-text" appReveal>
+      <h3 class="about__video-title">{{ s.videoTitle }}</h3>
+      <p class="t-muted">{{ s.videoText }}</p>
+    </div>
+  </div>
+</section>

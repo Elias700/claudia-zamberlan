@@ -1,0 +1,58 @@
+@let v = video();
+
+<div class="smart-video__frame">
+  @if (isContent()) {
+    <video
+      #videoEl
+      class="smart-video__media"
+      [src]="v.src"
+      [poster]="v.poster"
+      [attr.width]="v.width"
+      [attr.height]="v.height"
+      preload="none"
+      controls
+      playsinline
+      [attr.aria-label]="v.title"
+      (play)="onPlay()"
+    >
+      @if (v.captions) {
+        <track kind="captions" [src]="v.captions" srclang="pt-BR" label="Português" default />
+      }
+      <!-- TODO (legendas): enquanto não houver .vtt, o vídeo tem legendas gravadas na imagem (burnedInCaptions). -->
+      Seu navegador não reproduz vídeos.
+      <a [href]="v.src">Baixe o vídeo</a>.
+    </video>
+
+    @if (!started()) {
+      <button type="button" class="smart-video__play" (click)="play()">
+        <span class="smart-video__play-icon"><app-icon name="play" /></span>
+        <span class="smart-video__play-label">{{ playLabel() }}</span>
+        <span class="visually-hidden">: {{ v.title }}</span>
+      </button>
+    }
+  } @else {
+    <video
+      #videoEl
+      class="smart-video__media"
+      [poster]="v.poster"
+      [attr.width]="v.width"
+      [attr.height]="v.height"
+      preload="none"
+      autoplay
+      muted
+      loop
+      playsinline
+      disablepictureinpicture
+      aria-hidden="true"
+      tabindex="-1"
+      [muted]="true"
+    ></video>
+  }
+</div>
+
+@if (isContent() && v.transcript) {
+  <details class="smart-video__transcript">
+    <summary>Ler a transcrição</summary>
+    <p>{{ v.transcript }}</p>
+  </details>
+}

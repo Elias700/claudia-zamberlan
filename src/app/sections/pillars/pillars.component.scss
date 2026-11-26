@@ -1,0 +1,160 @@
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.pillars {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+// ── Base (mobile / sem JS): coluna ───────────────────────
+.pillars__sticky {
+  padding-block: var(--space-section);
+}
+
+.pillars__track {
+  position: relative;
+  display: grid;
+  gap: var(--space-xl);
+  padding-inline: var(--gutter);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.pillars__intro {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 40rem;
+}
+
+.pillars__title {
+  font-size: var(--fs-h2);
+}
+
+.pillars__lead {
+  font-size: var(--fs-lead);
+  color: var(--fg-muted);
+}
+
+.pillars__list {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+
+  @include from($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pillar {
+  position: relative;
+  padding: var(--space-l) var(--space-m);
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--color-sand) 55%, transparent);
+
+  article {
+    display: grid;
+    gap: var(--space-s);
+  }
+}
+
+.pillar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pillar__num {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 5vw + 1rem, 6.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--accent);
+  font-variant-numeric: lining-nums;
+}
+
+.pillar__links {
+  width: 2.75rem;
+  overflow: visible;
+
+  circle {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 1.2;
+  }
+
+  circle:last-child {
+    stroke: var(--accent);
+  }
+}
+
+.pillar__title {
+  font-size: var(--fs-h3);
+  max-width: 16ch;
+}
+
+.pillar__text {
+  color: var(--fg-muted);
+  max-width: 34ch;
+}
+
+.pillars__line {
+  display: none;
+}
+
+// ── Desktop com JS: track horizontal (appHorizontalScroll → .is-horizontal) ──
+.pillars__area.is-horizontal {
+  .pillars__sticky {
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--header-h) + var(--space-m)) var(--space-l);
+  }
+
+  .pillars__track {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(2rem, 4vw, 5rem);
+    max-width: none;
+    margin: 0;
+    padding-inline: var(--gutter) 12vw;
+  }
+
+  .pillars__intro {
+    flex: none;
+    width: min(38rem, 40vw);
+    align-content: center;
+  }
+
+  .pillars__list {
+    display: flex;
+    gap: clamp(1.5rem, 2.5vw, 3rem);
+  }
+
+  .pillar {
+    flex: none;
+    width: clamp(20rem, 28vw, 27rem);
+    min-height: min(36rem, 62svh);
+    display: flex;
+    padding-top: var(--space-xl);
+    border-top: 0;
+
+    article {
+      align-content: start;
+    }
+  }
+
+  // Linha que conecta os painéis, na altura dos números; cresce com o scroll (scaleX).
+  .pillars__line {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--space-xl) / 2);
+    height: 1px;
+    background: var(--color-gold);
+    transform-origin: left center;
+  }
+}

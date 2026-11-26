@@ -1,0 +1,147 @@
+<section id="contato" class="section contact" appBgShift="dark" aria-labelledby="contact-title" data-hide-fab>
+  <div class="container contact__grid">
+    <div class="contact__main">
+      <p class="eyebrow">{{ s.eyebrow }}</p>
+      <app-link-merge variant="compact" class="contact__merge" />
+      <h2 id="contact-title" class="contact__title" appSplitText="words">{{ closing }}</h2>
+
+      <div class="cta-row" appReveal>
+        <app-whatsapp-button location="contato" size="lg" variant="light" />
+        <app-whatsapp-button
+          location="contato-palestras"
+          context="speaking"
+          label="Convidar para uma palestra"
+          variant="outline"
+        />
+      </div>
+
+      @if (contact.email || contact.instagram || contact.linkedin) {
+        <ul class="contact__channels" role="list" appReveal revealChildren="li">
+          @if (contact.email) {
+            <li>
+              <a [href]="'mailto:' + contact.email"><app-icon name="mail" />{{ contact.email }}</a>
+            </li>
+          }
+          @if (contact.instagram) {
+            <li>
+              <a [href]="contact.instagram" target="_blank" rel="noopener" aria-label="Instagram da Claudia, abre em nova aba">
+                <app-icon name="instagram" />Instagram
+              </a>
+            </li>
+          }
+          @if (contact.linkedin) {
+            <li>
+              <a [href]="contact.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn da Claudia, abre em nova aba">
+                <app-icon name="linkedin" />LinkedIn
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <div class="contact__card theme-light" appReveal="scale">
+      <h3 class="contact__form-title">Prefere deixar seus dados?</h3>
+      <p class="contact__form-intro">Preencha e a conversa já começa com o contexto da sua clínica.</p>
+
+      <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form__grid">
+          <div class="field field--full">
+            <label for="cf-name">Nome <span aria-hidden="true">*</span></label>
+            <input
+              id="cf-name"
+              type="text"
+              formControlName="name"
+              autocomplete="name"
+              required
+              [attr.aria-invalid]="invalid('name')"
+              [attr.aria-describedby]="invalid('name') ? 'cf-name-err' : null"
+            />
+            @if (invalid('name')) {
+              <p id="cf-name-err" class="field__error">{{ error('name') }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="cf-specialty">Especialidade</label>
+            <input id="cf-specialty" type="text" formControlName="specialty" autocomplete="organization-title" />
+          </div>
+
+          <div class="field">
+            <label for="cf-clinic">Nome da clínica</label>
+            <input id="cf-clinic" type="text" formControlName="clinic" autocomplete="organization" />
+          </div>
+
+          <div class="field">
+            <label for="cf-city">Cidade</label>
+            <input id="cf-city" type="text" formControlName="city" autocomplete="address-level2" />
+          </div>
+
+          <div class="field">
+            <label for="cf-interest">Interesse <span aria-hidden="true">*</span></label>
+            <select
+              id="cf-interest"
+              formControlName="interest"
+              required
+              [attr.aria-invalid]="invalid('interest')"
+              [attr.aria-describedby]="invalid('interest') ? 'cf-interest-err' : null"
+            >
+              <option value="" disabled>Selecione</option>
+              @for (opt of interests; track opt.value) {
+                <option [value]="opt.value">{{ opt.label }}</option>
+              }
+            </select>
+            @if (invalid('interest')) {
+              <p id="cf-interest-err" class="field__error">{{ error('interest') }}</p>
+            }
+          </div>
+
+          <div class="field field--full">
+            <label for="cf-contact">Melhor contato (telefone ou e-mail) <span aria-hidden="true">*</span></label>
+            <input
+              id="cf-contact"
+              type="text"
+              formControlName="contact"
+              autocomplete="tel"
+              required
+              [attr.aria-invalid]="invalid('contact')"
+              [attr.aria-describedby]="invalid('contact') ? 'cf-contact-err' : null"
+            />
+            @if (invalid('contact')) {
+              <p id="cf-contact-err" class="field__error">{{ error('contact') }}</p>
+            }
+          </div>
+
+          <div class="field field--full field--check">
+            <input
+              id="cf-consent"
+              type="checkbox"
+              formControlName="consent"
+              required
+              [attr.aria-invalid]="invalid('consent')"
+              [attr.aria-describedby]="invalid('consent') ? 'cf-consent-err' : null"
+            />
+            <label for="cf-consent">
+              Concordo com o uso dos meus dados apenas para retorno deste contato, conforme a
+              <a [href]="privacyRoute">política de privacidade</a>.
+            </label>
+            @if (invalid('consent')) {
+              <p id="cf-consent-err" class="field__error">{{ error('consent') }}</p>
+            }
+          </div>
+        </div>
+
+        <p class="form__note">* Campos obrigatórios</p>
+
+        <button type="submit" class="form__submit" [disabled]="sending()" data-cta="form-contato">
+          {{ sending() ? 'Enviando…' : 'Enviar' }}
+          <app-icon name="arrow-right" />
+        </button>
+
+        <p class="form__status" [class]="'form__status--' + (status()?.kind ?? 'none')" role="status" aria-live="polite">
+          {{ status()?.text }}
+        </p>
+      </form>
+    </div>
+  </div>
+</section>

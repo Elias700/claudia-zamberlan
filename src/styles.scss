@@ -1,0 +1,202 @@
+// Estilos globais. Fontes (Manrope/Fraunces, auto-hospedadas) entram pelo angular.json.
+@use 'styles/tokens';
+@use 'styles/reset';
+@use 'styles/typography';
+@use 'styles/mixins' as *;
+
+// ── Utilitários globais ──────────────────────────────────
+.container {
+  @include container;
+}
+
+.container--narrow {
+  @include container(calc(var(--container-narrow) + 2 * var(--gutter)));
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: var(--color-white);
+}
+
+// Temas de seção (usados por appBgShift e pelo header para contraste).
+.theme-light {
+  --bg: var(--color-sand);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-ink-soft);
+  --accent: var(--color-terracotta);
+  --line: color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.theme-stone {
+  --bg: var(--color-stone);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-ink-soft);
+  --accent: var(--color-terracotta-dark);
+  --line: color-mix(in srgb, var(--color-ink) 20%, transparent);
+}
+
+.theme-dark {
+  --bg: var(--color-petrol);
+  --fg: var(--color-sand);
+  --fg-muted: color-mix(in srgb, var(--color-sand) 78%, transparent);
+  --accent: var(--color-terracotta-light);
+  --line: color-mix(in srgb, var(--color-sand) 22%, transparent);
+}
+
+// ── Seções ───────────────────────────────────────────────
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+// Cabeçalho de seção: eyebrow com o "+" (elemento gráfico recorrente) + título.
+.section-head {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 52rem;
+  margin-bottom: var(--space-xl);
+
+  h2 {
+    font-size: var(--fs-h2);
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  color: var(--fg-muted);
+  @include caps;
+
+  &::before {
+    content: '+' / ''; // decorativo: sem texto alternativo para leitores de tela
+    display: inline-grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--accent);
+    font-size: 1.1em;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+}
+
+// Botão secundário (link de âncora).
+.btn-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: var(--tap-min);
+  padding: 0.75em 0.25em;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+
+  // Sublinhado (clone A24): recolhe para a direita no hover e volta pela esquerda.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.25em;
+    right: 0.25em;
+    bottom: 0.6em;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left center;
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+
+  app-icon {
+    transition: transform var(--dur-s) var(--ease-out);
+  }
+
+  @include hover {
+    &::after {
+      transform: scaleX(0);
+      transform-origin: right center;
+    }
+
+    app-icon {
+      transform: translateX(0.25em);
+    }
+  }
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+}
+
+// Linha fina divisória (os "elos" entre blocos).
+.rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+}
+
+// ── Áreas fixas (appPinSection / appHorizontalScroll) ────
+// Técnica do clone: área alta + filho sticky. Sem as classes (SSR, mobile, reduced-motion)
+// a seção fica em fluxo normal.
+.pin-area {
+  position: relative;
+}
+
+.pin-area.is-pinned {
+  height: calc(var(--pin-length, 2.5) * 100svh);
+}
+
+.pin-area.is-pinned > .pin-sticky,
+.pin-area.is-horizontal > .pin-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.pin-area.is-horizontal [data-h-track] {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+}
+
+// Máscaras do SplitText (linhas/palavras sobem por baixo de um recorte).
+.split-line,
+.split-word {
+  will-change: transform;
+}
+
+// ── Estado inicial das animações ─────────────────────────
+// Só se aplica quando o JS marcou <html class="js-anim"> (AGENTS.md §4: conteúdo visível sem JS).
+// As diretivas definem o estado inicial via GSAP; esta regra só evita o "flash" antes da hidratação.
+html.js-anim [data-anim='reveal']:not(.is-anim-ready) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-anim [data-anim='reveal']:not(.is-anim-ready) {
+    visibility: visible;
+  }
+}

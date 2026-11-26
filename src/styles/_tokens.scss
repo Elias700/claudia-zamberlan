@@ -1,0 +1,95 @@
+// Design tokens — Claudia Zamberlan · Doc.ELOS Gestão
+// Paleta aprovada na Fase 0 (docs/clone-analysis.md §6). Contraste conferido em WCAG AA.
+
+:root {
+  // ── Cores ──────────────────────────────────────────────
+  --color-petrol: #0e3b43; // autoridade: fundos escuros, títulos sobre claro
+  --color-petrol-deep: #092a30; // variação para profundidade (rodapé, overlays)
+  --color-ink: #16211f; // texto principal
+  --color-ink-soft: #3d4a47; // texto secundário (≥ 7:1 sobre sand)
+  --color-sand: #f4efe6; // fundo base (respiro)
+  --color-stone: #e4dbcd; // fundo secundário, cards, divisores
+  --color-terracotta: #b5482b; // destaque: "+", CTAs, MÉDICO/EQUIPE
+  --color-terracotta-dark: #9a3a20; // hover do CTA
+  --color-terracotta-light: #e07a55; // destaque sobre petrol (só texto ≥ 24px ou gráfico)
+  --color-gold: #c6a266; // linhas finas e elos (decorativo)
+  --color-white: #ffffff;
+
+  // Cores semânticas (podem ser trocadas por tema de seção)
+  --bg: var(--color-sand);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-ink-soft);
+  --accent: var(--color-terracotta);
+  --line: color-mix(in srgb, var(--color-ink) 18%, transparent);
+
+  // ── Tipografia ─────────────────────────────────────────
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  // Escala fluida (mobile 320px → desktop 1440px+)
+  --fs-display: clamp(2.75rem, 7vw + 1rem, 8rem);
+  --fs-h1: clamp(2.25rem, 4.5vw + 1rem, 5.5rem);
+  --fs-h2: clamp(2rem, 4vw + 1rem, 4.5rem);
+  --fs-h3: clamp(1.375rem, 1.2vw + 1rem, 2rem);
+  --fs-lead: clamp(1.125rem, 0.6vw + 1rem, 1.5rem);
+  --fs-body: clamp(1rem, 0.2vw + 0.95rem, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
+
+  --lh-tight: 1.02;
+  --lh-heading: 1.1;
+  --lh-body: 1.6;
+
+  --tracking-caps: 0.14em;
+  --tracking-tight: -0.02em;
+
+  // ── Espaçamento fluido ─────────────────────────────────
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.25rem, 1vw + 1rem, 1.75rem);
+  --space-l: clamp(2rem, 2vw + 1.5rem, 3rem);
+  --space-xl: clamp(3rem, 4vw + 2rem, 5.5rem);
+  --space-2xl: clamp(4.5rem, 7vw + 2.5rem, 9rem);
+  --space-section: clamp(4.5rem, 7vw + 1.5rem, 9rem);
+
+  // ── Layout ─────────────────────────────────────────────
+  --container-max: 90rem; // 1440px
+  --container-narrow: 46rem;
+  --gutter: clamp(1rem, 3vw + 0.25rem, 3rem);
+  --header-h: clamp(4rem, 3vw + 3rem, 5.5rem);
+  --radius-s: 0.25rem;
+  --radius-m: 0.75rem;
+  --radius-pill: 999px;
+  --tap-min: 2.75rem; // 44px
+
+  // ── Movimento (DNA do clone, ajustado ao AGENTS.md §4) ─
+  // Equivalentes CSS das CustomEase do clone (mesmas curvas usadas no GSAP).
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);
+  --ease-base: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-write: cubic-bezier(0.333, 0, 0.667, 1);
+  --ease-dive: cubic-bezier(0.6, 0, 0, 1);
+  --dur-s: 0.4s;
+  --dur-m: 0.8s;
+  --dur-l: 1s;
+
+  // ── Camadas ────────────────────────────────────────────
+  --z-base: 1;
+  --z-sticky: 10;
+  --z-header: 50;
+  --z-fab: 60;
+  --z-menu: 80;
+  --z-skip: 100;
+  --z-loader: 200;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-s: 0.01s;
+    --dur-m: 0.01s;
+    --dur-l: 0.01s;
+  }
+}

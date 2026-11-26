@@ -1,0 +1,74 @@
+@use '../../../styles/mixins' as *;
+
+:host {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: var(--z-fab);
+  pointer-events: none;
+}
+
+.fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-terracotta);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow:
+    0 10px 30px -10px rgb(9 42 48 / 0.45),
+    0 2px 6px rgb(9 42 48 / 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.5rem) scale(0.92);
+  transition:
+    opacity var(--dur-m) var(--ease-out),
+    transform var(--dur-m) var(--ease-out),
+    visibility 0s linear var(--dur-m),
+    background-color var(--dur-s) var(--ease-out);
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity var(--dur-m) var(--ease-out),
+      transform var(--dur-m) var(--ease-out),
+      visibility 0s,
+      background-color var(--dur-s) var(--ease-out);
+  }
+
+  @include hover {
+    background: var(--color-terracotta-dark);
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--color-petrol));
+  }
+}
+
+.fab__icon {
+  --icon-size: 1.5rem;
+}
+
+// Mobile: só o ícone (o nome acessível continua no aria-label).
+.fab__label {
+  @include until($bp-md) {
+    @include visually-hidden;
+  }
+}
+
+@include until($bp-md) {
+  .fab {
+    padding: 0;
+  }
+}

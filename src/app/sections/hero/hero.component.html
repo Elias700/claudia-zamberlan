@@ -1,0 +1,45 @@
+<section id="inicio" class="hero" appBgShift="light" aria-labelledby="hero-title">
+  <figure class="hero__media" appImageZoom=".hero__frame" [zoomFrom]="1" [zoomTo]="1.14" zoomStart="top top" zoomEnd="bottom top" zoomOrigin="50% 30%">
+    <div class="hero__frame">
+      <div class="hero__img hero-in" style="--d: 0">
+        <img
+          [ngSrc]="img.src"
+          [ngSrcset]="srcset"
+          sizes="(min-width: 992px) 42vw, 100vw"
+          fill
+          priority
+          [alt]="img.alt"
+        />
+      </div>
+    </div>
+    <figcaption class="hero__caption hero-in" style="--d: 6">
+      <span>{{ p.roles[0] }}</span>
+      <span aria-hidden="true">+</span>
+      <span>{{ p.roles[1] }}</span>
+    </figcaption>
+  </figure>
+
+  <div class="hero__content container" appParallax="up" [parallaxAmount]="18" [parallaxFromZero]="true">
+    <h1 id="hero-title" class="hero__h1 eyebrow hero-in" style="--d: 0">{{ p.heroH1 }}</h1>
+
+    <p class="hero__title t-display">
+      @for (word of titleWords; track $index) {
+        <span class="hero__word"><span class="hero__word-in" [class.t-accent]="word.accent" [class.t-italic]="word.accent" [style.--d]="$index + 1">{{ word.text }}</span></span>{{ ' ' }}
+      }
+    </p>
+
+    <div class="hero__phrases">
+      @for (phrase of p.keyPhrases; track phrase; let i = $index) {
+        <p class="hero-in" [style.--d]="9 + i">{{ phrase }}</p>
+      }
+    </div>
+
+    <div class="cta-row hero-in" style="--d: 11">
+      <app-whatsapp-button location="hero" size="lg" />
+      <a class="btn-link" href="#pilares" (click)="goTo($event, 'pilares')">
+        Conheça os pilares
+        <app-icon name="arrow-down" />
+      </a>
+    </div>
+  </div>
+</section>

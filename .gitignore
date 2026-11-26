@@ -42,3 +42,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Referência local (vibecloner): 260 MB, inclui zip de 134 MB e assets de terceiros.
+# Só para estudo (AGENTS.md §3) — nunca versionar nem publicar.
+/src/clone/
+
+# Vercel
+.vercel
