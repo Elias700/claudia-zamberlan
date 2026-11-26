@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BgShiftDirective } from '../core/animations/bg-shift.directive';
-import { BRAND, CONTACT, PRIVACY } from '../core/data/site-content';
+import { BRAND, CONTACT, PRIVACY, PRIVACY_ROUTE } from '../core/data/site-content';
+import { websiteLd } from '../core/seo/json-ld';
+import { SeoService } from '../core/seo/seo.service';
 import { WhatsappButtonComponent } from '../shared/whatsapp-button/whatsapp-button.component';
 
 /**
@@ -98,4 +100,14 @@ export class PrivacyPageComponent {
   protected readonly brand = BRAND;
   protected readonly contact = CONTACT;
   protected readonly privacy = PRIVACY;
+
+  constructor() {
+    inject(SeoService).setPage({
+      title: 'Política de privacidade | Claudia Zamberlan',
+      description:
+        'Como Claudia Zamberlan trata os dados enviados pelo site: o que é coletado no formulário de contato, para que é usado e como exercer seus direitos pela LGPD.',
+      path: PRIVACY_ROUTE,
+      jsonLd: [websiteLd()],
+    });
+  }
 }

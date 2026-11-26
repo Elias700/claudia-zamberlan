@@ -32,13 +32,18 @@ export const BRAND = {
 } as const;
 
 export const SITE = {
-  url: '', // TODO: domínio de produção, ex.: 'https://www.claudiazamberlan.com.br'
+  // URL de produção atual (Vercel). TODO: trocar pelo domínio próprio quando houver
+  // (e atualizar public/robots.txt e public/sitemap.xml).
+  url: 'https://claudia-zamberlan.vercel.app',
   locale: 'pt_BR',
   lang: 'pt-BR',
+  name: 'Claudia Zamberlan · Gestão',
   title: 'Claudia Zamberlan | Gestão e Liderança para Médicos e Clínicas',
+  // 140–160 caracteres (a sugestão original tinha 175 e seria cortada nos buscadores).
   description:
-    'Mentoria e consultoria para médicos e clínicas: liderança, gestão de equipe, organização e experiência do paciente. Claudia Zamberlan, Doc.ELOS Gestão. Palestras para a saúde.',
+    'Mentoria e consultoria para médicos e clínicas: liderança, gestão de equipe, organização e experiência do paciente. Palestras com Claudia Zamberlan.',
   ogImage: '/og-image.jpg',
+  ogImageAlt: 'Claudia Zamberlan, mentora e consultora de gestão para médicos',
   themeColor: '#0e3b43',
 } as const;
 
@@ -264,6 +269,8 @@ export const SECTIONS = {
   services: {
     eyebrow: 'Como posso ajudar',
     title: 'Caminhos para estruturar a sua clínica',
+    intro:
+      'Da mentoria para médicos à consultoria para clínicas médicas: caminhos práticos para a gestão de clínicas e para a gestão de equipe na saúde.',
   },
   method: {
     eyebrow: 'Como funciona',
@@ -272,7 +279,8 @@ export const SECTIONS = {
   speaking: {
     eyebrow: 'Palestras',
     title: 'Liderança e gestão na saúde, do consultório ao palco',
-    text: 'Levo para eventos da saúde a conversa sobre o que sustenta o crescimento de uma clínica: equipe, organização, liderança, experiência do paciente e a maturidade do médico como gestor.',
+    text: 'Como palestrante da área da saúde, levo para congressos e eventos a conversa sobre o que sustenta o crescimento de uma clínica: equipe, organização, liderança, experiência do paciente e a maturidade do médico como gestor.',
+    ctaNote: 'Para convidar a Claudia para uma palestra de gestão em saúde, fale direto pelo WhatsApp.',
     audiencesTitle: 'Para quem',
   },
   faq: {

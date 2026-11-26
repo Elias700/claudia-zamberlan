@@ -1,0 +1,7 @@
+# Claudia Zamberlan · Gestão
+# TODO: ao trocar para o domínio próprio, atualizar a URL do sitemap (e SITE.url em site-content.ts).
+User-agent: *
+Allow: /
+Disallow: /404
+
+Sitemap: https://claudia-zamberlan.vercel.app/sitemap.xml

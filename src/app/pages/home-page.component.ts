@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SITE } from '../core/data/site-content';
 import { TESTIMONIALS } from '../core/data/testimonials';
+import { homeJsonLd } from '../core/seo/json-ld';
+import { SeoService } from '../core/seo/seo.service';
 import { AboutComponent } from '../sections/about/about.component';
 import { ContactComponent } from '../sections/contact/contact.component';
 import { FaqComponent } from '../sections/faq/faq.component';
@@ -51,4 +54,13 @@ import { TestimonialsComponent } from '../sections/testimonials/testimonials.com
 })
 export class HomePageComponent {
   protected readonly showTestimonials = TESTIMONIALS.enabled && TESTIMONIALS.items.length > 0;
+
+  constructor() {
+    inject(SeoService).setPage({
+      title: SITE.title,
+      description: SITE.description,
+      path: '/',
+      jsonLd: homeJsonLd(),
+    });
+  }
 }

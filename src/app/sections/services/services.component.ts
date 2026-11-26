@@ -20,6 +20,7 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
         <header class="section-head">
           <p class="eyebrow">{{ s.eyebrow }}</p>
           <h2 id="services-title" appSplitText="words">{{ s.title }}</h2>
+          <p class="t-lead t-muted" appReveal="fade">{{ s.intro }}</p>
         </header>
 
         <ul class="services__list" role="list" appReveal revealChildren=".service" [revealStagger]="0.12">

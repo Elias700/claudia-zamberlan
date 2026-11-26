@@ -36,6 +36,12 @@
   max-width: 38rem;
 }
 
+.speaking__note {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lead);
+}
+
 .speaking__block {
   display: grid;
   gap: var(--space-xs);
