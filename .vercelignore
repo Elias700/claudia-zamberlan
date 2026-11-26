@@ -1,0 +1,7 @@
+# Não enviar no deploy via CLI (o Vercel instala e compila no servidor).
+src/clone
+node_modules
+dist
+.angular
+out-tsc
+coverage
