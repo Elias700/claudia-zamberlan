@@ -155,10 +155,9 @@ export class ScrollAnimationService {
         ? this.document.getElementById(target.replace(/^#/, ''))
         : target;
     if (!el) return;
-    const headerH =
-      opts.offset ??
-      (parseFloat(getComputedStyle(this.document.documentElement).getPropertyValue('scroll-padding-top')) ||
-        0);
+    const scrollPadding =
+      parseFloat(getComputedStyle(this.document.documentElement).getPropertyValue('scroll-padding-top')) || 0;
+    const headerH = opts.offset ?? scrollPadding;
     const focus = () => {
       if (opts.focus === false) return;
       if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
@@ -166,7 +165,9 @@ export class ScrollAnimationService {
     };
     const instant = this.reducedMotion() || !this.lenis;
     if (this.lenis && !instant) {
-      this.lenis.scrollTo(el, { offset: -headerH, duration: 1.2, onComplete: focus });
+      // O Lenis (≥ 1.3) já desconta o scroll-padding-top do <html> ao rolar até um elemento;
+      // aqui só entra a diferença, senão a altura do header era descontada duas vezes.
+      this.lenis.scrollTo(el, { offset: -(headerH - scrollPadding), duration: 1.2, onComplete: focus });
     } else {
       const top = el.getBoundingClientRect().top + window.scrollY - headerH;
       window.scrollTo({ top, behavior: this.reducedMotion() ? 'auto' : 'smooth' });

@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { WhatsappService } from '../../core/contact/whatsapp.service';
+import { MenuService } from '../../core/menu/menu.service';
 import { IconComponent } from '../icon/icon.component';
 
 /**
@@ -49,7 +50,10 @@ export class WhatsappFabComponent {
   private readonly pastHero = signal(false);
   private readonly blockers = signal(0);
 
-  protected readonly visible = computed(() => this.pastHero() && this.blockers() === 0);
+  private readonly menu = inject(MenuService);
+
+  /** Some também com o menu mobile aberto, para não cobrir os links do painel. */
+  protected readonly visible = computed(() => this.pastHero() && this.blockers() === 0 && !this.menu.isOpen());
   protected readonly href = computed(() => this.whatsapp.link('default'));
 
   constructor() {

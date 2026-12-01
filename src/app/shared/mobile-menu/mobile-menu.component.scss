@@ -1,0 +1,101 @@
+@use '../../../styles/mixins' as *;
+
+// Painel em tela cheia. Fica abaixo do header (que sobe para --z-header-open com o menu aberto),
+// então o botão "Fechar" continua sempre visível por cima do painel.
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + var(--space-l)) var(--gutter) calc(var(--space-l) + env(safe-area-inset-bottom));
+  background: var(--color-petrol);
+  color: var(--color-sand);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  // Fechado: escondido e fora da árvore de acessibilidade (inert + visibility).
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path var(--dur-m) var(--ease-in-out),
+    visibility 0s linear var(--dur-m);
+
+  // Aberto: o estado final é garantido pelo CSS; a transição só embeleza a entrada.
+  &.is-open {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition:
+      clip-path var(--dur-m) var(--ease-in-out),
+      visibility 0s;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  li,
+  .menu__footer {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity var(--dur-s) var(--ease-out),
+      transform var(--dur-s) var(--ease-out);
+  }
+
+  &.is-open li,
+  &.is-open .menu__footer {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-l) var(--ease-out) calc(0.25s + var(--i, 0) * 0.06s),
+      transform var(--dur-l) var(--ease-out) calc(0.25s + var(--i, 0) * 0.06s);
+  }
+}
+
+// Sem animação com prefers-reduced-motion: abre e fecha na hora.
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu.is-open,
+  .menu li,
+  .menu .menu__footer {
+    transition: none !important;
+    transform: none;
+  }
+}
+
+.menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: var(--tap-min);
+  padding-block: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  line-height: 1.1;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-terracotta-light);
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--color-sand));
+  }
+}
+
+.menu__num {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+.menu__footer {
+  margin-top: var(--space-l);
+}

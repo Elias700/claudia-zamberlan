@@ -12,6 +12,10 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: var(--header-h);
+  // Sem isso, no celular, um elemento que sai pela lateral (ex.: EQUIPE entrando pela direita no
+  // appLinkMerge) alarga a viewport de layout e empurra o botão do menu para fora da tela.
+  // `clip` não cria contêiner de rolagem, então position: sticky continua funcionando.
+  overflow-x: clip;
 }
 
 // Smooth scroll nativo só sem Lenis e sem reduced-motion (o Lenis adiciona .lenis no <html>).

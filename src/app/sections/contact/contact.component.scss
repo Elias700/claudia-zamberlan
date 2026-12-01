@@ -2,6 +2,7 @@
 
 :host {
   display: block;
+  overflow-x: clip; // o appLinkMerge compacto também começa com as palavras fora da tela
 }
 
 .contact__grid {

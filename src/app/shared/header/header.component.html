@@ -1,4 +1,4 @@
-<header class="header" (keydown)="onMenuKeydown($event)">
+<header class="header">
   <div class="header__bar">
     <a class="header__brand" href="/#inicio" (click)="onNav($event, 'inicio')" aria-label="Claudia Zamberlan, início">
       <span class="header__mark" aria-hidden="true">
@@ -26,47 +26,22 @@
     <div class="header__actions">
       <app-whatsapp-button class="header__cta" location="header" size="sm" label="Conversar no WhatsApp" />
 
+      <!-- O painel fica no nível raiz do app (app-mobile-menu); o estado vem do MenuService. -->
       <button
-        #menuButton
+        [id]="menuButtonId"
         type="button"
         class="header__menu-btn"
-        [attr.aria-expanded]="menuOpen()"
-        aria-controls="menu-mobile"
-        (click)="toggleMenu()"
+        [attr.aria-controls]="menuPanelId"
+        [attr.aria-expanded]="menu.isOpen()"
+        [attr.aria-label]="menu.isOpen() ? 'Fechar menu' : 'Abrir menu'"
+        (click)="menu.toggle()"
       >
-        <span class="header__menu-label">{{ menuOpen() ? 'Fechar' : 'Menu' }}</span>
+        <span class="header__menu-label" aria-hidden="true">{{ menu.isOpen() ? 'Fechar' : 'Menu' }}</span>
         <span class="header__menu-icon" aria-hidden="true">
           <span></span>
           <span></span>
         </span>
       </button>
-    </div>
-  </div>
-
-  <div
-    #menuPanel
-    id="menu-mobile"
-    class="menu"
-    [class.is-open]="menuOpen()"
-    [attr.inert]="menuOpen() ? null : ''"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Menu"
-  >
-    <nav class="menu__nav" aria-label="Menu">
-      <ul role="list">
-        @for (link of links; track link.id; let i = $index) {
-          <li [style.--i]="i">
-            <a class="menu__link" [href]="'/#' + link.id" (click)="onNav($event, link.id)">
-              <span class="menu__num" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
-              {{ link.label }}
-            </a>
-          </li>
-        }
-      </ul>
-    </nav>
-    <div class="menu__footer" [style.--i]="links.length">
-      <app-whatsapp-button location="menu" variant="light" size="lg" />
     </div>
   </div>
 </header>
