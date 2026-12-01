@@ -7,6 +7,7 @@ import { ContactService } from '../../core/contact/contact.service';
 import { CONTACT, CONTACT_FORM, POSITIONING, PRIVACY_ROUTE, SECTIONS } from '../../core/data/site-content';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { LinkMergeComponent } from '../../shared/link-merge/link-merge.component';
+import { SelectComponent } from '../../shared/select/select.component';
 import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-button.component';
 
 type FieldName = 'name' | 'specialty' | 'clinic' | 'city' | 'interest' | 'contact' | 'consent';
@@ -28,6 +29,7 @@ type FieldName = 'name' | 'specialty' | 'clinic' | 'city' | 'interest' | 'contac
     SplitTextDirective,
     IconComponent,
     LinkMergeComponent,
+    SelectComponent,
     WhatsappButtonComponent,
   ],
   templateUrl: './contact.component.html',

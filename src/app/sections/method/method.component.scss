@@ -60,36 +60,68 @@
   }
 }
 
+// Etapa como card. O <li> recebe opacity/transform do GSAP; o hover anima o fundo e a sombra.
 .method__step {
+  position: relative;
   display: grid;
   align-content: start;
   gap: var(--space-xs);
-  padding-left: var(--space-m);
-  border-left: 1px solid var(--line);
+  padding: var(--space-m);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-s);
+  overflow: hidden;
+  transition:
+    box-shadow 0.6s var(--ease-out),
+    border-color 0.6s var(--ease-out);
 
   @include from($bp-lg) {
-    padding-left: 0;
-    border-left: 0;
+    padding: var(--space-l) var(--space-m);
+  }
+
+  // Barra de destaque no topo.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-terracotta), var(--color-gold));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  @include hover {
+    border-color: var(--surface-line-strong);
+    box-shadow: var(--shadow-l);
+
+    &::before {
+      transform: scaleX(1);
+    }
   }
 }
 
 .method__num {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(4rem, 7vw + 1rem, 9rem);
+  font-size: clamp(3.5rem, 5vw + 1rem, 6.5rem);
   font-weight: 300;
   line-height: 0.9;
-  color: var(--accent);
+  color: var(--color-terracotta-dark);
   transform-origin: left bottom;
+  padding-bottom: var(--space-2xs);
+  margin-bottom: var(--space-2xs);
+  border-bottom: 1px solid var(--surface-line);
 }
 
 .method__title {
-  font-size: var(--fs-h3);
+  font-size: clamp(1.25rem, 0.8vw + 1rem, 1.625rem);
 }
 
 .method__text {
   color: var(--fg-muted);
-  max-width: 28ch;
+  max-width: 30ch;
 }
 
 .method__cta {

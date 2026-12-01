@@ -20,7 +20,6 @@ import { PILLARS, SECTIONS } from '../../core/data/site-content';
         <div class="pin-sticky pillars__sticky">
           <div class="pillars__track" data-h-track>
             <header class="pillars__intro">
-              <p class="eyebrow">{{ s.eyebrow }}</p>
               <h2 id="pillars-title" class="pillars__title" appSplitText="words" data-h-drift>{{ s.title }}</h2>
               <p class="pillars__lead" appReveal="fade" [revealDelay]="0.3">{{ s.intro }}</p>
             </header>
@@ -28,13 +27,15 @@ import { PILLARS, SECTIONS } from '../../core/data/site-content';
             <ol class="pillars__list" role="list">
               @for (pillar of pillars; track pillar.id) {
                 <li class="pillar" data-h-reveal>
-                  <article [attr.aria-labelledby]="'pilar-' + pillar.id">
+                  <article class="pillar__card" [attr.aria-labelledby]="'pilar-' + pillar.id">
                     <div class="pillar__head">
                       <span class="pillar__num" aria-hidden="true">{{ pillar.number }}</span>
-                      <svg class="pillar__links" viewBox="0 0 40 24" aria-hidden="true" focusable="false">
-                        <circle cx="15" cy="12" r="9" />
-                        <circle cx="25" cy="12" r="9" />
-                      </svg>
+                      <span class="pillar__badge" aria-hidden="true">
+                        <svg class="pillar__links" viewBox="0 0 40 24" focusable="false">
+                          <circle cx="15" cy="12" r="9" />
+                          <circle cx="25" cy="12" r="9" />
+                        </svg>
+                      </span>
                     </div>
                     <h3 [id]="'pilar-' + pillar.id" class="pillar__title">{{ pillar.title }}</h3>
                     @for (line of pillar.text; track $index) {

@@ -21,7 +21,6 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
       <div class="method__area" appPinSection [pinLength]="2.4" [pinMinWidth]="992">
         <div class="pin-sticky method__stage container">
           <header class="section-head method__head">
-            <p class="eyebrow">{{ s.eyebrow }}</p>
             <h2 id="method-title">{{ method.name ?? s.title }}</h2>
           </header>
 

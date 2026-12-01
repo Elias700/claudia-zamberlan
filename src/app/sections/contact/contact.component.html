@@ -1,7 +1,6 @@
 <section id="contato" class="section contact" appBgShift="dark" aria-labelledby="contact-title" data-hide-fab>
   <div class="container contact__grid">
     <div class="contact__main">
-      <p class="eyebrow">{{ s.eyebrow }}</p>
       <app-link-merge variant="compact" class="contact__merge" />
       <h2 id="contact-title" class="contact__title" appSplitText="words">{{ closing }}</h2>
 
@@ -41,22 +40,31 @@
     </div>
 
     <div class="contact__card theme-light" appReveal="scale">
-      <h3 class="contact__form-title">Prefere deixar seus dados?</h3>
-      <p class="contact__form-intro">Preencha e a conversa já começa com o contexto da sua clínica.</p>
+      <div class="contact__card-head">
+        <span class="contact__card-icon" aria-hidden="true"><app-icon name="send" /></span>
+        <div>
+          <h3 class="contact__form-title">{{ s.formTitle }}</h3>
+          <p class="contact__form-intro">{{ s.formIntro }}</p>
+        </div>
+      </div>
 
       <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div class="form__grid">
-          <div class="field field--full">
-            <label for="cf-name">Nome <span aria-hidden="true">*</span></label>
-            <input
-              id="cf-name"
-              type="text"
-              formControlName="name"
-              autocomplete="name"
-              required
-              [attr.aria-invalid]="invalid('name')"
-              [attr.aria-describedby]="invalid('name') ? 'cf-name-err' : null"
-            />
+          <div class="field field--full" [class.is-invalid]="invalid('name')">
+            <label for="cf-name">Nome <span class="field__req" aria-hidden="true">*</span></label>
+            <div class="field__control">
+              <app-icon name="user" class="field__icon" />
+              <input
+                id="cf-name"
+                type="text"
+                formControlName="name"
+                autocomplete="name"
+                placeholder="Seu nome"
+                required
+                [attr.aria-invalid]="invalid('name')"
+                [attr.aria-describedby]="invalid('name') ? 'cf-name-err' : null"
+              />
+            </div>
             @if (invalid('name')) {
               <p id="cf-name-err" class="field__error">{{ error('name') }}</p>
             }
@@ -64,55 +72,73 @@
 
           <div class="field">
             <label for="cf-specialty">Especialidade</label>
-            <input id="cf-specialty" type="text" formControlName="specialty" autocomplete="organization-title" />
+            <div class="field__control">
+              <app-icon name="stethoscope" class="field__icon" />
+              <input
+                id="cf-specialty"
+                type="text"
+                formControlName="specialty"
+                autocomplete="organization-title"
+                placeholder="Ex.: Dermatologia"
+              />
+            </div>
           </div>
 
           <div class="field">
             <label for="cf-clinic">Nome da clínica</label>
-            <input id="cf-clinic" type="text" formControlName="clinic" autocomplete="organization" />
+            <div class="field__control">
+              <app-icon name="building" class="field__icon" />
+              <input id="cf-clinic" type="text" formControlName="clinic" autocomplete="organization" placeholder="Opcional" />
+            </div>
           </div>
 
           <div class="field">
             <label for="cf-city">Cidade</label>
-            <input id="cf-city" type="text" formControlName="city" autocomplete="address-level2" />
+            <div class="field__control">
+              <app-icon name="pin" class="field__icon" />
+              <input id="cf-city" type="text" formControlName="city" autocomplete="address-level2" placeholder="Opcional" />
+            </div>
           </div>
 
-          <div class="field">
-            <label for="cf-interest">Interesse <span aria-hidden="true">*</span></label>
-            <select
-              id="cf-interest"
-              formControlName="interest"
-              required
-              [attr.aria-invalid]="invalid('interest')"
-              [attr.aria-describedby]="invalid('interest') ? 'cf-interest-err' : null"
-            >
-              <option value="" disabled>Selecione</option>
-              @for (opt of interests; track opt.value) {
-                <option [value]="opt.value">{{ opt.label }}</option>
-              }
-            </select>
-            @if (invalid('interest')) {
-              <p id="cf-interest-err" class="field__error">{{ error('interest') }}</p>
-            }
-          </div>
-
-          <div class="field field--full">
-            <label for="cf-contact">Melhor contato (telefone ou e-mail) <span aria-hidden="true">*</span></label>
-            <input
-              id="cf-contact"
-              type="text"
-              formControlName="contact"
-              autocomplete="tel"
-              required
-              [attr.aria-invalid]="invalid('contact')"
-              [attr.aria-describedby]="invalid('contact') ? 'cf-contact-err' : null"
-            />
+          <div class="field" [class.is-invalid]="invalid('contact')">
+            <label for="cf-contact">Melhor contato <span class="field__req" aria-hidden="true">*</span></label>
+            <div class="field__control">
+              <app-icon name="phone" class="field__icon" />
+              <input
+                id="cf-contact"
+                type="text"
+                formControlName="contact"
+                autocomplete="tel"
+                placeholder="Telefone ou e-mail"
+                required
+                [attr.aria-invalid]="invalid('contact')"
+                [attr.aria-describedby]="invalid('contact') ? 'cf-contact-err' : null"
+              />
+            </div>
             @if (invalid('contact')) {
               <p id="cf-contact-err" class="field__error">{{ error('contact') }}</p>
             }
           </div>
 
-          <div class="field field--full field--check">
+          <div class="field field--full" [class.is-invalid]="invalid('interest')">
+            <label id="cf-interest-label" for="cf-interest">Interesse <span class="field__req" aria-hidden="true">*</span></label>
+            <app-select
+              formControlName="interest"
+              inputId="cf-interest"
+              labelId="cf-interest-label"
+              placeholder="O que você procura?"
+              icon="target"
+              [options]="interests"
+              [required]="true"
+              [invalid]="invalid('interest')"
+              [describedBy]="invalid('interest') ? 'cf-interest-err' : null"
+            />
+            @if (invalid('interest')) {
+              <p id="cf-interest-err" class="field__error">{{ error('interest') }}</p>
+            }
+          </div>
+
+          <div class="field field--full field--check" [class.is-invalid]="invalid('consent')">
             <input
               id="cf-consent"
               type="checkbox"
@@ -131,15 +157,19 @@
           </div>
         </div>
 
-        <p class="form__note">* Campos obrigatórios</p>
-
-        <button type="submit" class="form__submit" [disabled]="sending()" data-cta="form-contato">
-          {{ sending() ? 'Enviando…' : 'Enviar' }}
-          <app-icon name="arrow-right" />
-        </button>
+        <div class="form__footer">
+          <button type="submit" class="form__submit" [disabled]="sending()" data-cta="form-contato">
+            <span class="form__submit-label">{{ sending() ? 'Enviando…' : 'Enviar mensagem' }}</span>
+            <app-icon name="arrow-right" class="form__submit-icon" />
+          </button>
+          <p class="form__note"><span aria-hidden="true">*</span> Campos obrigatórios</p>
+        </div>
 
         <p class="form__status" [class]="'form__status--' + (status()?.kind ?? 'none')" role="status" aria-live="polite">
-          {{ status()?.text }}
+          @if (status(); as st) {
+            <app-icon [name]="st.kind === 'error' ? 'close' : 'check'" class="form__status-icon" />
+            <span>{{ st.text }}</span>
+          }
         </p>
       </form>
     </div>

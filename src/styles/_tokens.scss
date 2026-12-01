@@ -22,6 +22,21 @@
   --accent: var(--color-terracotta);
   --line: color-mix(in srgb, var(--color-ink) 18%, transparent);
 
+  // Superfícies (cards, formulário) — sempre a partir da paleta acima.
+  --surface: var(--color-white);
+  --surface-soft: #faf7f1; // areia bem clara: campos e áreas internas
+  --surface-line: color-mix(in srgb, var(--color-petrol) 12%, transparent);
+  --surface-line-strong: color-mix(in srgb, var(--color-petrol) 24%, transparent);
+  --accent-soft: color-mix(in srgb, var(--color-terracotta) 10%, transparent);
+  --petrol-soft: color-mix(in srgb, var(--color-petrol) 8%, transparent);
+  --error: #a02a14; // 6,1:1 sobre sand
+
+  // Sombras em tom petróleo (nunca preto puro), da mais leve à mais alta.
+  --shadow-s: 0 1px 2px rgb(9 42 48 / 0.06), 0 2px 8px rgb(9 42 48 / 0.05);
+  --shadow-m: 0 2px 4px rgb(9 42 48 / 0.05), 0 12px 28px -6px rgb(9 42 48 / 0.14);
+  --shadow-l: 0 4px 10px rgb(9 42 48 / 0.06), 0 28px 56px -14px rgb(9 42 48 / 0.26);
+  --shadow-accent: 0 12px 28px -8px rgb(181 72 43 / 0.55);
+
   // ── Tipografia ─────────────────────────────────────────
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -61,6 +76,7 @@
   --header-h: clamp(4rem, 3vw + 3rem, 5.5rem);
   --radius-s: 0.25rem;
   --radius-m: 0.75rem;
+  --radius-l: 1.25rem;
   --radius-pill: 999px;
   --tap-min: 2.75rem; // 44px
 

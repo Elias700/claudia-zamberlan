@@ -121,15 +121,6 @@
   }
 }
 
-.hero__h1 {
-  // h1 semântico com os termos de busca, apresentado como eyebrow (o título visual vem abaixo).
-  font-family: var(--font-sans);
-  font-size: var(--fs-eyebrow);
-  line-height: 1.4;
-  letter-spacing: var(--tracking-caps);
-  text-wrap: balance;
-}
-
 .hero__title {
   font-size: clamp(2.6rem, 6.2vw + 0.5rem, 7.25rem);
   max-width: 13ch;

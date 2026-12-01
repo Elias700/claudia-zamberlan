@@ -18,7 +18,6 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
     <section id="como-trabalho" class="section services" appBgShift="light" aria-labelledby="services-title">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">{{ s.eyebrow }}</p>
           <h2 id="services-title" appSplitText="words">{{ s.title }}</h2>
           <p class="t-lead t-muted" appReveal="fade">{{ s.intro }}</p>
         </header>
@@ -27,16 +26,13 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
           @for (service of services; track service.id; let i = $index) {
             <li class="service">
               <article class="service__card" [attr.aria-labelledby]="'servico-' + service.id">
+                <span class="service__bar" aria-hidden="true"></span>
                 <div class="service__top">
                   <span class="service__num" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
                   <span class="service__plus" aria-hidden="true"><span></span><span></span></span>
                 </div>
                 <h3 [id]="'servico-' + service.id" class="service__title">{{ service.title }}</h3>
-
-                <div class="service__block">
-                  <p class="service__label">Para quem é</p>
-                  <p class="service__text">{{ service.forWhom }}</p>
-                </div>
+                <p class="service__text">{{ service.forWhom }}</p>
 
                 <div class="service__block">
                   <p class="service__label">O que trabalho</p>

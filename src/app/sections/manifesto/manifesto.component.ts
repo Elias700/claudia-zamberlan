@@ -19,7 +19,6 @@ import { LinkMergeComponent } from '../../shared/link-merge/link-merge.component
       <span class="manifesto__bg" data-bg-layer aria-hidden="true"></span>
       <div class="manifesto__area" appPinSection [pinLength]="2.6">
         <div class="pin-sticky manifesto__stage">
-          <p class="eyebrow manifesto__eyebrow">{{ s.eyebrow }}</p>
           <app-link-merge tag="h2" variant="full">
             <p class="manifesto__after t-italic" data-merge="context">{{ s.after }}</p>
           </app-link-merge>

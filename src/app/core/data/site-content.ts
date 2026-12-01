@@ -211,7 +211,7 @@ export const SERVICES: readonly Service[] = [
     forWhom: 'Equipes de recepção, atendimento e gestão que precisam trabalhar alinhadas.',
     focus: ['Treinamento', 'Alinhamento de papéis', 'Comunicação interna'],
     whatsapp: 'consulting',
-    ctaLabel: 'Quero desenvolver minha equipe',
+    ctaLabel: 'Desenvolver minha equipe',
     confirmed: false,
   },
   {
@@ -249,16 +249,13 @@ export const SPEAKING = {
 // ─── Textos de seção (derivados do texto-base e do posicionamento) ──────────
 export const SECTIONS = {
   manifesto: {
-    eyebrow: 'O elo que sustenta a clínica',
     after: 'Uma clínica com resultados de forma estruturada.',
   },
   pillars: {
-    eyebrow: 'Os pilares',
     title: 'O que realmente sustenta o crescimento de uma clínica',
     intro: 'Cinco frentes que conectam a técnica do médico à força da equipe.',
   },
   about: {
-    eyebrow: 'Sobre a Claudia',
     title: 'Prática, estratégica e humana',
     // TODO: validar com a Claudia (texto derivado do posicionamento e dos pilares).
     body: 'Meu trabalho é ajudar o médico a sair do lugar de quem resolve tudo sozinho e assumir o lugar de quem lidera: com equipe desenvolvida, clínica organizada e pacientes bem cuidados do primeiro contato ao pós-atendimento.',
@@ -267,28 +264,25 @@ export const SECTIONS = {
     videoText: 'Um recado da Claudia para médicos que sentem que a clínica cresceu, mas a estrutura não acompanhou.',
   },
   services: {
-    eyebrow: 'Como posso ajudar',
     title: 'Caminhos para estruturar a sua clínica',
     intro:
       'Da mentoria para médicos à consultoria para clínicas médicas: caminhos práticos para a gestão de clínicas e para a gestão de equipe na saúde.',
   },
   method: {
-    eyebrow: 'Como funciona',
     title: 'Um passo de cada vez, com estrutura',
   },
   speaking: {
-    eyebrow: 'Palestras',
     title: 'Liderança e gestão na saúde, do consultório ao palco',
     text: 'Como palestrante da área da saúde, levo para congressos e eventos a conversa sobre o que sustenta o crescimento de uma clínica: equipe, organização, liderança, experiência do paciente e a maturidade do médico como gestor.',
     ctaNote: 'Para convidar a Claudia para uma palestra de gestão em saúde, fale direto pelo WhatsApp.',
     audiencesTitle: 'Para quem',
   },
   faq: {
-    eyebrow: 'Dúvidas frequentes',
     title: 'Antes de conversarmos',
   },
   contact: {
-    eyebrow: 'Contato',
+    formTitle: 'Prefere deixar seus dados?',
+    formIntro: 'Preencha em menos de um minuto e a conversa já começa com o contexto da sua clínica.',
   },
 } as const;
 
@@ -358,11 +352,12 @@ export const FAQ: readonly FaqItem[] = [
 
 // ─── Formulário de contato ──────────────────────────────────────────────────
 export const CONTACT_FORM = {
+  // hint: resumo dos focos de cada serviço (SERVICES), exibido nas opções do select.
   interests: [
-    { value: 'mentoria', label: 'Mentoria para médicos' },
-    { value: 'consultoria', label: 'Consultoria para clínicas' },
-    { value: 'equipe', label: 'Desenvolvimento de equipe' },
-    { value: 'palestra', label: 'Palestra' },
+    { value: 'mentoria', label: 'Mentoria para médicos', hint: 'Liderança e o médico como gestor' },
+    { value: 'consultoria', label: 'Consultoria para clínicas', hint: 'Estrutura, processos e experiência do paciente' },
+    { value: 'equipe', label: 'Desenvolvimento de equipe', hint: 'Treinamento e alinhamento de papéis' },
+    { value: 'palestra', label: 'Palestra', hint: 'Congressos, sociedades e empresas da saúde' },
   ],
 } as const;
 

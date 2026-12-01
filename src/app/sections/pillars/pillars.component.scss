@@ -49,56 +49,140 @@
   }
 }
 
+// ── Card do pilar ────────────────────────────────────────
+// O <li> recebe o reveal (transform via GSAP); o hover anima só o <article>, sem conflito.
 .pillar {
   position: relative;
-  padding: var(--space-l) var(--space-m);
-  border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--color-sand) 55%, transparent);
+  display: flex;
+}
 
-  article {
-    display: grid;
-    gap: var(--space-s);
+.pillar__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  padding: var(--space-l) var(--space-m);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-s);
+  overflow: hidden;
+  transition:
+    transform 0.6s var(--ease-out),
+    box-shadow 0.6s var(--ease-out),
+    border-color 0.6s var(--ease-out);
+
+  // Barra de destaque na base, desenhada da esquerda no hover.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-terracotta), var(--color-gold));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  @include hover {
+    transform: translateY(-0.5rem);
+    border-color: var(--surface-line-strong);
+    box-shadow: var(--shadow-l);
+
+    &::after {
+      transform: scaleX(1);
+    }
+
+    .pillar__num {
+      transform: translateY(-0.1em);
+      color: var(--color-terracotta);
+    }
+
+    .pillar__badge {
+      background: var(--color-petrol);
+      border-color: var(--color-petrol);
+    }
+
+    .pillar__links circle {
+      stroke: var(--color-sand);
+    }
+
+    .pillar__links circle:last-child {
+      stroke: var(--color-terracotta-light);
+      transform: translateX(-3px);
+    }
   }
 }
 
 .pillar__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  padding-bottom: var(--space-s);
+  border-bottom: 1px solid var(--surface-line);
 }
 
 .pillar__num {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 5vw + 1rem, 6.5rem);
+  font-size: clamp(3.25rem, 4vw + 1rem, 5.5rem);
   font-weight: 400;
   line-height: 0.9;
-  color: var(--accent);
+  color: var(--color-terracotta-dark);
   font-variant-numeric: lining-nums;
+  transition:
+    transform 0.6s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+
+// Selo circular com os dois elos.
+.pillar__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--surface-line-strong);
+  border-radius: 50%;
+  background: var(--surface-soft);
+  transition:
+    background-color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out);
 }
 
 .pillar__links {
-  width: 2.75rem;
+  width: 2rem;
   overflow: visible;
 
   circle {
     fill: none;
-    stroke: var(--fg);
-    stroke-width: 1.2;
+    stroke: var(--color-petrol);
+    stroke-width: 1.4;
+    transition:
+      stroke 0.5s var(--ease-out),
+      transform 0.6s var(--ease-out);
   }
 
   circle:last-child {
-    stroke: var(--accent);
+    stroke: var(--color-terracotta);
   }
 }
 
 .pillar__title {
-  font-size: var(--fs-h3);
-  max-width: 16ch;
+  font-size: clamp(1.375rem, 0.9vw + 1rem, 1.75rem);
+  line-height: 1.15;
+  max-width: 18ch;
+  margin-top: var(--space-2xs);
 }
 
 .pillar__text {
   color: var(--fg-muted);
-  max-width: 34ch;
+  max-width: 36ch;
+
+  &:first-of-type {
+    color: var(--fg);
+    font-weight: 600;
+  }
 }
 
 .pillars__line {
@@ -139,11 +223,24 @@
     min-height: min(36rem, 62svh);
     display: flex;
     padding-top: var(--space-xl);
-    border-top: 0;
 
-    article {
-      align-content: start;
+    // Ponto de conexão: o card "pendura" na linha dourada.
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc(var(--space-xl) / 2 - 0.3125rem);
+      left: var(--space-m);
+      width: 0.625rem;
+      height: 0.625rem;
+      border: 1.5px solid var(--color-gold);
+      border-radius: 50%;
+      background: var(--bg);
+      z-index: 1;
     }
+  }
+
+  .pillar__card {
+    padding-block: var(--space-xl) var(--space-l);
   }
 
   // Linha que conecta os painéis, na altura dos números; cresce com o scroll (scaleX).

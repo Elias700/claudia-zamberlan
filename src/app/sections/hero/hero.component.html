@@ -20,7 +20,8 @@
   </figure>
 
   <div class="hero__content container" appParallax="up" [parallaxAmount]="18" [parallaxFromZero]="true">
-    <h1 id="hero-title" class="hero__h1 eyebrow hero-in" style="--d: 0">{{ p.heroH1 }}</h1>
+    <!-- h1 de SEO: fica no HTML para buscadores e leitores de tela, mas não aparece na tela. -->
+    <h1 id="hero-title" class="visually-hidden">{{ p.heroH1 }}</h1>
 
     <p class="hero__title t-display">
       @for (word of titleWords; track $index) {

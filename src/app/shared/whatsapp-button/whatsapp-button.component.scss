@@ -4,10 +4,20 @@
   display: inline-flex;
 }
 
+// Hover: uma camada de cor (--wa-fill) sobe por clip-path e preenche o botão, o botão se eleva
+// com sombra e o ícone dá um giro curto. Só transform/clip-path/opacity (AGENTS.md §4).
 .wa-btn {
   --wa-bg: var(--color-terracotta);
   --wa-fg: var(--color-white);
   --wa-border: var(--color-terracotta);
+  --wa-fill: var(--color-petrol);
+  --wa-fill-fg: var(--color-sand);
+  --wa-fill-border: var(--color-petrol);
+  --wa-shadow: 0 14px 30px -10px rgb(9 42 48 / 0.55);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -25,58 +35,97 @@
   line-height: 1.2;
   text-decoration: none;
   text-align: center;
+  box-shadow: 0 0 0 rgb(0 0 0 / 0);
   transition:
-    background-color var(--dur-s) var(--ease-out),
-    color var(--dur-s) var(--ease-out),
-    border-color var(--dur-s) var(--ease-out),
-    transform var(--dur-s) var(--ease-out);
+    color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--wa-fill);
+    clip-path: circle(0% at 50% 120%);
+    transition: clip-path 0.6s var(--ease-out);
+  }
 
   @include hover {
-    --wa-bg: var(--color-terracotta-dark);
-    --wa-border: var(--color-terracotta-dark);
+    color: var(--wa-fill-fg);
+    border-color: var(--wa-fill-border);
+    box-shadow: var(--wa-shadow);
+    transform: translateY(-3px);
+
+    &::before {
+      clip-path: circle(150% at 50% 120%);
+    }
+
+    .wa-btn__icon {
+      transform: rotate(-12deg) scale(1.15);
+    }
   }
 
   &:active {
-    transform: scale(0.98);
+    transform: translateY(-1px) scale(0.98);
+    transition-duration: 0.15s;
   }
 
   &:focus-visible {
+    color: var(--wa-fill-fg);
+    border-color: var(--wa-fill-border);
     @include focus-ring(var(--fg));
+
+    &::before {
+      clip-path: circle(150% at 50% 120%);
+    }
   }
 }
 
 .wa-btn__icon {
   --icon-size: 1.25em;
+  transition: transform 0.5s var(--ease-out);
 }
 
-// Variantes
+.wa-btn__label {
+  position: relative;
+}
+
+// ── Variantes ────────────────────────────────────────────
+// Sólido (padrão): terracota → petróleo.
+
+// Contorno: transparente → terracota.
 .wa-btn--outline {
   --wa-bg: transparent;
   --wa-fg: var(--fg);
   --wa-border: currentColor;
-
-  @include hover {
-    --wa-bg: var(--fg);
-    --wa-fg: var(--bg);
-    --wa-border: var(--fg);
-  }
+  --wa-fill: var(--color-terracotta);
+  --wa-fill-fg: var(--color-white);
+  --wa-fill-border: var(--color-terracotta);
+  --wa-shadow: var(--shadow-accent);
 }
 
+// Claro (sobre petróleo): areia → terracota.
 .wa-btn--light {
   --wa-bg: var(--color-sand);
   --wa-fg: var(--color-petrol);
   --wa-border: var(--color-sand);
-
-  @include hover {
-    --wa-bg: var(--color-white);
-    --wa-border: var(--color-white);
-  }
+  --wa-fill: var(--color-terracotta);
+  --wa-fill-fg: var(--color-white);
+  --wa-fill-border: var(--color-terracotta);
+  --wa-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.5);
 }
 
 .wa-btn--ghost {
   --wa-bg: transparent;
   --wa-fg: var(--fg);
   --wa-border: transparent;
+  --wa-fill: transparent;
+  --wa-fill-fg: var(--accent);
+  --wa-fill-border: transparent;
+  --wa-shadow: none;
   padding-inline: 0.75em;
 
   .wa-btn__label {
@@ -86,9 +135,7 @@
   }
 
   @include hover {
-    --wa-bg: transparent;
-    --wa-border: transparent;
-    --wa-fg: var(--accent);
+    transform: none;
   }
 }
 
@@ -96,6 +143,10 @@
 .wa-btn--sm {
   font-size: 0.875rem;
   padding: 0.625em 1.125em;
+
+  @include hover {
+    transform: translateY(-2px);
+  }
 }
 
 .wa-btn--lg {

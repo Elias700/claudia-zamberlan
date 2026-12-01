@@ -19,7 +19,6 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
     <section id="duvidas" class="section faq" appBgShift="light" aria-labelledby="faq-title">
       <div class="container faq__grid">
         <header class="section-head faq__head">
-          <p class="eyebrow">{{ s.eyebrow }}</p>
           <h2 id="faq-title" appSplitText="words">{{ s.title }}</h2>
           <div class="faq__aside" appReveal>
             <p class="t-muted">Ficou alguma dúvida? Pergunte direto para a Claudia.</p>

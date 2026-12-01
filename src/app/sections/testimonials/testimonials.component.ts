@@ -15,7 +15,6 @@ import { TESTIMONIALS } from '../../core/data/testimonials';
     <section id="depoimentos" class="section" appBgShift="light" aria-labelledby="testimonials-title">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Depoimentos</p>
           <h2 id="testimonials-title">Quem já fortaleceu os elos da clínica</h2>
         </header>
         <ul class="testimonials" role="list" appReveal revealChildren="li">
